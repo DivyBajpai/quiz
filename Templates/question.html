@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Question {{ question_number }} - MCQ Quiz{% endblock %}
+
+{% block content %}
+<div class="quiz-container">
+    <!-- Progress Bar -->
+    <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="fw-bold">Question {{ question_number }} of {{ total_questions }}</span>
+            <span class="badge bg-primary">{{ question.question_type.name }}</span>
+        </div>
+        <div class="progress progress-bar-custom">
+            <div class="progress-bar bg-primary" style="width: {% widthratio question_number total_questions 100 %}%"></div>
+        </div>
+    </div>
+
+    <!-- Question -->
+    <div class="question-card">
+        <h3 class="mb-3">{{ question.question_text }}</h3>
+    </div>
+
+    <!-- Options -->
+    <form method="post" action="{% url 'submit_answer' %}">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-md-6 mb-2">
+                <button type="submit" name="selected_answer" value="A" class="btn option-btn w-100">
+                    <strong>A)</strong> {{ question.option_a }}
+                </button>
+            </div>
+            <div class="col-md-6 mb-2">
+                <button type="submit" name="selected_answer" value="B" class="btn option-btn w-100">
+                    <strong>B)</strong> {{ question.option_b }}
+                </button>
+            </div>
+            <div class="col-md-6 mb-2">
+                <button type="submit" name="selected_answer" value="C" class="btn option-btn w-100">
+                    <strong>C)</strong> {{ question.option_c }}
+                </button>
+            </div>
+            <div class="col-md-6 mb-2">
+                <button type="submit" name="selected_answer" value="D" class="btn option-btn w-100">
+                    <strong>D)</strong> {{ question.option_d }}
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <div class="text-center mt-4">
+        <small class="text-muted">Select your answer to continue</small>
+    </div>
+</div>
+{% endblock %}

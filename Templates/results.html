@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Results - MCQ Quiz{% endblock %}
+
+{% block content %}
+<div class="quiz-container">
+    <div class="result-card">
+        <h1 class="mb-4">🎉 Quiz Completed!</h1>
+        
+        {% if quiz_session.student_name %}
+        <h3 class="mb-4">{{ quiz_session.student_name }}, here are your results:</h3>
+        {% endif %}
+
+        <!-- Score Circle -->
+        {% if quiz_session.score_percentage >= 75 %}
+        <div class="score-circle score-excellent">
+            {{ quiz_session.score_percentage|floatformat:0 }}%
+        </div>
+        <h4 class="text-success">Excellent! 🌟</h4>
+        {% elif quiz_session.score_percentage >= 50 %}
+        <div class="score-circle score-good">
+            {{ quiz_session.score_percentage|floatformat:0 }}%
+        </div>
+        <h4 class="text-warning">Good Job! 👍</h4>
+        {% else %}
+        <div class="score-circle score-average">
+            {{ quiz_session.score_percentage|floatformat:0 }}%
+        </div>
+        <h4 class="text-danger">Keep Practicing! 💪</h4>
+        {% endif %}
+
+        <!-- Score Summary -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <h5>{{ quiz_session.correct_answers }}</h5>
+                        <p class="mb-0">Correct</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-danger text-white">
+                    <div class="card-body">
+                        <h5>{{ quiz_session.questions_answered|add:quiz_session.correct_answers|mul:-1|add:quiz_session.questions_answered }}</h5>
+                        <p class="mb-0">Wrong</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <h5>{{ quiz_session.total_questions }}</h5>
+                        <p class="mb-0">Total</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Results -->
+    <h4 class="mb-3">📝 Question Review</h4>
+    {% for response in student_responses %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h6 class="mb-1">{{ response.question.question_text|truncatewords:10 }}</h6>
+                    <small class="text-muted">{{ response.question.question_type.name }}</small>
+                </div>
+                <div class="col-md-2 text-center">
+                    <span class="badge {% if response.is_correct %}bg-success{% else %}bg-danger{% endif %}">
+                        Your Answer: {{ response.selected_answer }}
+                    </span>
+                </div>
+                <div class="col-md-2 text-center">
+                    {% if response.is_correct %}
+                    <span class="text-success">✅ Correct</span>
+                    {% else %}
+                    <span class="text-danger">❌ Wrong</span>
+                    <br><small>Correct: {{ response.question.correct_answer }}</small>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Action Buttons -->
+    <div class="text-center mt-4">
+        <a href="{% url 'home' %}" class="btn btn-primary btn-lg me-3">
+            🔄 Take Another Quiz
+        </a>
+        <button onclick="window.print()" class="btn btn-outline-secondary btn-lg">
+            🖨️ Print Results
+        </button>
+    </div>
+</div>
+{% endblock %}

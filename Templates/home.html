@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - MCQ Quiz App{% endblock %}
+
+{% block content %}
+<div class="quiz-container text-center">
+    <h1 class="display-4 mb-4">🎯 Welcome to MCQ Quiz</h1>
+    <p class="lead mb-4">Test your knowledge with our interactive multiple choice quiz!</p>
+    
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">📊 8 Questions</h5>
+                    <p class="card-text">2 questions from each category</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">⏱️ No Time Limit</h5>
+                    <p class="card-text">Take your time to think</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">🏆 Instant Results</h5>
+                    <p class="card-text">Get your score immediately</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form method="post" action="{% url 'start_quiz' %}" class="mb-4">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="student_name" class="form-label h5">Enter Your Name (Optional)</label>
+            <input type="text" class="form-control form-control-lg" id="student_name" name="student_name" placeholder="Your Name">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            🚀 Start Quiz
+        </button>
+    </form>
+    
+    <small class="text-muted">
+        Make sure you have added question types and questions in the admin panel before starting!
+    </small>
+</div>
+{% endblock %}
